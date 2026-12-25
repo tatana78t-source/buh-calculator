@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Калькулятор бухгалтерского обслуживания ООО</title>
+  <script>
+    // ТАРИФЫ: изменяйте суммы и границы в этом блоке.
+    const TARIFFS = {
+      operations: [
+        { upTo: 20, price: 5000 },
+        { upTo: 50, price: 8000 },
+        { upTo: 100, price: 12000 }
+      ],
+      includedEmployees: 2,
+      employeePrice: 500,
+      includedAccounts: 1,
+      accountPrice: 1000,
+      creditPrice: 1500,
+      leasingPrice: 2000,
+      foreignTradePrice: 5000
+    };
+  </script>
+  <style>
+    :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#182a25;background:#f5f7f4;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1050px;margin:auto;padding:44px 24px 64px}.eyebrow{color:#398568;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.intro{max-width:700px;margin-bottom:30px}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.04em;margin:12px 0 14px}p{line-height:1.55}.intro p{color:#62726a;margin:0;font-size:16px}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:22px;align-items:start}.card{background:white;border:1px solid #e2eae3;border-radius:20px;padding:28px;box-shadow:0 12px 35px #173b2510}h2{font-size:20px;margin:0 0 7px;letter-spacing:-.02em}.sub{color:#738078;font-size:14px;margin:0 0 25px}.field{margin:0 0 20px}.field label,.group-label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}.hint{display:block;font-size:12px;color:#7b8981;margin-top:6px;line-height:1.4}input[type=number]{width:100%;height:50px;border:1px solid #d9e4db;border-radius:10px;padding:0 14px;font:inherit;color:#182a25;background:#fbfcfb}input:focus-visible,button:focus-visible{outline:3px solid #8bcdb0;outline-offset:2px}.extras{border-top:1px solid #edf1ed;padding-top:20px;margin-top:4px}.check{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:14px;font-weight:600;cursor:pointer}.check input{width:19px;height:19px;accent-color:#247c5c;margin:0}.result{background:#173e31;color:#fff;border-color:#173e31}.result .sub{color:#b9cec2}.total-label{font-size:13px;color:#bed2c6;margin-top:25px}.total{font-size:clamp(34px,5vw,44px);font-weight:750;letter-spacing:-.04em;margin:4px 0}.period{font-size:15px;font-weight:400;letter-spacing:0;color:#bcd1c3}.notice{font-size:13px;line-height:1.5;color:#f5dfa3;background:#ffffff12;border-radius:10px;padding:12px;margin:16px 0 0}.breakdown{list-style:none;padding:0;margin:24px 0;border-top:1px solid #ffffff26}.breakdown li{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #ffffff26;font-size:13px;line-height:1.4}.breakdown li span:first-child{color:#c5d7cc}.breakdown li span:last-child{text-align:right;white-space:nowrap;font-weight:650}.copy{width:100%;border:0;border-radius:10px;min-height:50px;background:#d8f2dd;color:#173e31;font:inherit;font-size:14px;font-weight:750;cursor:pointer}.copy:hover{background:#c4e9ce}.status{min-height:20px;margin:9px 0 0;color:#c5d7cc;font-size:12px}.footer{color:#86938b;font-size:12px;margin-top:20px;line-height:1.5}@media(max-width:700px){.wrap{padding:28px 16px 40px}.layout{grid-template-columns:1fr}.card{padding:22px}.intro{margin-bottom:24px}}
+  </style>
+  <style>
+    .intro{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:32px}
+    .intro-copy{max-width:700px}.hero-art{width:250px;max-width:28%;flex:none;height:auto}
+    .section-heading{display:flex;align-items:center;gap:12px;margin-bottom:7px}.section-heading h2{margin:0}
+    .heading-icon{width:38px;height:38px;flex:none;border-radius:12px;background:#eaf5ed;padding:8px;color:#398568}
+    .result .heading-icon{background:#ffffff1c;color:#d8f2dd}
+    @media(max-width:700px){.intro{gap:12px}.hero-art{width:115px;max-width:30%}.section-heading{gap:10px}}
+    @media(max-width:390px){.intro{align-items:flex-start}.hero-art{width:86px;margin-top:20px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="intro">
+      <div class="intro-copy"><div class="eyebrow">Для бизнеса · ООО</div><h1>Стоимость бухгалтерского обслуживания</h1><p>Укажите параметры вашей компании, чтобы рассчитать ежемесячную стоимость обслуживания.</p></div>
+      <svg class="hero-art" viewBox="0 0 250 210" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="126" cy="104" r="100" fill="#e2f0e5"/>
+        <circle cx="203" cy="43" r="10" fill="#c1dfca"/><circle cx="36" cy="65" r="6" fill="#a8d4b8"/>
+        <rect x="42" y="25" width="112" height="145" rx="13" fill="#fff" transform="rotate(-8 98 97)"/>
+        <path d="M66 59h57M63 76h47M60 93h54" stroke="#b9d5c1" stroke-width="6" stroke-linecap="round" transform="rotate(-8 98 97)"/>
+        <path d="M61 142l19-21 16 10 26-35" fill="none" stroke="#6aa985" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-8 98 97)"/>
+        <rect x="127" y="62" width="85" height="122" rx="14" fill="#247c5c"/>
+        <rect x="139" y="75" width="61" height="25" rx="5" fill="#d8f2dd"/>
+        <g fill="#a6d3b7"><rect x="139" y="111" width="14" height="14" rx="4"/><rect x="162" y="111" width="14" height="14" rx="4"/><rect x="185" y="111" width="14" height="14" rx="4"/><rect x="139" y="134" width="14" height="14" rx="4"/><rect x="162" y="134" width="14" height="14" rx="4"/><rect x="185" y="134" width="14" height="37" rx="4"/><rect x="139" y="157" width="14" height="14" rx="4"/><rect x="162" y="157" width="14" height="14" rx="4"/></g>
+        <circle cx="106" cy="163" r="27" fill="#f0d6a0"/><circle cx="106" cy="163" r="20" fill="none" stroke="#c9994c" stroke-width="2"/><text x="106" y="171" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#946a30">₽</text>
+      </svg>
+    </header>
+    <div class="layout">
+      <section class="card" aria-labelledby="details-title">
+        <div class="section-heading"><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h2 id="details-title">Параметры компании</h2></div><p class="sub">Расчёт обновляется автоматически</p>
+        <div class="field"><label for="operations">Операций в месяц</label><input id="operations" type="number" inputmode="numeric" min="0" step="1" value="0"><span class="hint">Укажите среднее количество операций за месяц</span></div>
+        <div class="field"><label for="employees">Сотрудников</label><input id="employees" type="number" inputmode="numeric" min="0" step="1" value="0"><span class="hint" id="employees-hint"></span></div>
+        <div class="field"><label for="accounts">Расчётных счетов в банках</label><input id="accounts" type="number" inputmode="numeric" min="0" step="1" value="1"><span class="hint" id="accounts-hint"></span></div>
+        <div class="extras"><div class="group-label">Дополнительные условия</div>
+          <label class="check"><input type="checkbox" id="credit"> Есть кредитные продукты</label>
+          <label class="check"><input type="checkbox" id="leasing"> Есть лизинг</label>
+          <label class="check"><input type="checkbox" id="foreignTrade"> Есть ВЭД</label>
+        </div>
+      </section>
+      <section class="card result" aria-labelledby="result-title" aria-live="polite">
+        <div class="section-heading"><svg class="heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h2m4 0h2"/></svg><h2 id="result-title">Ваш расчёт</h2></div><p class="sub">Бухгалтерское обслуживание ООО</p>
+        <div class="total-label" id="total-label">Стоимость обслуживания</div><div class="total"><span id="total">—</span> <span class="period">/ месяц</span></div>
+        <p class="notice" id="notice" hidden></p><ul class="breakdown" id="breakdown"></ul>
+        <button type="button" class="copy" id="copy">Скопировать расчёт</button><p class="status" id="status" role="status"></p>
+      </section>
+    </div>
+    <p class="footer">Стоимость указана за месяц. При количестве операций свыше установленного тарифа стоимость определяется по запросу.</p>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const money = amount => new Intl.NumberFormat('ru-RU').format(amount) + ' ₽';
+    const number = id => { const value = Number($(id).value); return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0; };
+    let copyText = '';
+    $('employees-hint').textContent = `Включено: ${TARIFFS.includedEmployees}; далее — ${money(TARIFFS.employeePrice)} за сотрудника`;
+    $('accounts-hint').textContent = `Включено: ${TARIFFS.includedAccounts}; далее — ${money(TARIFFS.accountPrice)} за счёт`;
+    function calculate() {
+      const operations = number('operations'), employees = number('employees'), accounts = number('accounts');
+      const lastTier = TARIFFS.operations[TARIFFS.operations.length - 1];
+      const overLimit = operations > lastTier.upTo;
+      const tier = TARIFFS.operations.find(item => operations <= item.upTo) || lastTier;
+      const employeeExtra = Math.max(0, employees - TARIFFS.includedEmployees);
+      const accountExtra = Math.max(0, accounts - TARIFFS.includedAccounts);
+      const rows = [
+        [overLimit ? `База: тариф до ${lastTier.upTo} операций` : `Операции: ${operations} (тариф до ${tier.upTo})`, tier.price],
+        [`Сотрудники: ${employees}, доп. ${employeeExtra}`, employeeExtra * TARIFFS.employeePrice],
+        [`Счета: ${accounts}, доп. ${accountExtra}`, accountExtra * TARIFFS.accountPrice]
+      ];
+      if ($('credit').checked) rows.push(['Кредитные продукты', TARIFFS.creditPrice]);
+      if ($('leasing').checked) rows.push(['Лизинг', TARIFFS.leasingPrice]);
+      if ($('foreignTrade').checked) rows.push(['ВЭД', TARIFFS.foreignTradePrice]);
+      const total = rows.reduce((sum, row) => sum + row[1], 0);
+      $('total').textContent = money(total);
+      $('total-label').textContent = overLimit ? 'Ориентир без доплаты за операции сверх лимита' : 'Стоимость обслуживания';
+      $('notice').hidden = !overLimit;
+      $('notice').textContent = `Указано ${operations} операций. Свыше ${lastTier.upTo} операций стоимость определяется по запросу; доплата за превышение в сумму не включена.`;
+      const list = $('breakdown'); list.replaceChildren();
+      rows.forEach(([label, price]) => { const li = document.createElement('li'), name = document.createElement('span'), value = document.createElement('span'); name.textContent = label; value.textContent = money(price); li.append(name, value); list.append(li); });
+      copyText = ['Расчёт бухгалтерского обслуживания ООО', `Операций в месяц: ${operations}`, ...rows.map(([label, price]) => `${label}: ${money(price)}`), `${overLimit ? 'Ориентир без доплаты за операции сверх лимита' : 'Итого'}: ${money(total)} / месяц`, ...(overLimit ? [`Свыше ${lastTier.upTo} операций стоимость определяется по запросу; доплата за превышение не включена.`] : [])].join('\n');
+      $('status').textContent = '';
+    }
+    document.querySelectorAll('input').forEach(input => input.addEventListener('input', calculate));
+    $('copy').addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(copyText);
+        else { const field = document.createElement('textarea'); field.value = copyText; field.style.position = 'fixed'; field.style.opacity = '0'; document.body.append(field); field.select(); const success = document.execCommand('copy'); field.remove(); if (!success) throw new Error('Copy failed'); }
+        $('status').textContent = 'Расчёт скопирован. Можно отправить его в мессенджере.';
+      } catch { $('status').textContent = 'Не удалось скопировать автоматически. Проверьте разрешения браузера.'; }
+    });
+    calculate();
+  </script>
+</body>
+</html>
